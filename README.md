@@ -12,7 +12,12 @@ dialogues, and JSONL datasets for five prefrontal-cortex-simulating agents.
 |---|---|
 | **Instrument version** | 2.1.0 |
 | **Scoring model version** | 2.0.0 |
-| **Release** | *Unreleased* — see [`CHANGELOG.md`](CHANGELOG.md) |
+| **Published dataset** | [2.1.0 on Zenodo](https://doi.org/10.5281/zenodo.22865240) |
+| **Current files** | [GitHub repository](https://github.com/iLevyTate/SCAN-Resources) · [Changes since 2.1.0](CHANGELOG.md) |
+
+For scoring, use the [corrected Appendix B](Forms/Appendix-B-Scoring-v2.0.md) and
+[worked example](Forms/SCANAQ%20Numerical%20Scoring%20Breakdown.md). The archived
+Appendix B PDF describes the earlier scoring model.
 
 > **Read before using the SCANAQ.** Two things materially affect whether this instrument is
 > appropriate for your purpose:
