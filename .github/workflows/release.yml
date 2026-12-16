@@ -27,38 +27,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # Full history so the tag lands on a real commit, not a shallow stub.
           fetch-depth: 0
+          persist-credentials: false
 
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.11"
+          python-version: "3.15"
 
-      - name: Check the tag does not already exist
+      - name: Check release metadata and prepare notes
+        env:
+          REQUESTED_TAG: ${{ inputs.tag }}
         run: |
-          if git rev-parse -q --verify "refs/tags/${{ inputs.tag }}" >/dev/null; then
-            echo "::error::Tag ${{ inputs.tag }} already exists."
-            exit 1
-          fi
-
-      - name: Verify the tag matches the version in the tree
-        # A release whose tag disagrees with CITATION.cff is worse than no release: the
-        # Zenodo deposit and the "cite this" metadata would name different versions, and
-        # the scoring model version is exactly what a citation of this repository has to
-        # pin down. This repo has no .zenodo.json, so CITATION.cff is the sole source.
-        run: |
-          expected="${{ inputs.tag }}"
-          expected="${expected#v}"
-          # Match the top-level `version:` key only (column 0), so nested keys cannot be
-          # picked up instead.
-          cff=$(python3 -c 'import re,pathlib; m=re.search(r"^version:\s*\"?([^\"\s]+)\"?\s*$", pathlib.Path("CITATION.cff").read_text(), re.M); print(m.group(1) if m else "")')
-          if [ "$cff" != "$expected" ]; then
-            echo "::error::CITATION.cff declares version '$cff', but the tag is '$expected'."
-            exit 1
-          fi
-          echo "Version $expected matches CITATION.cff."
+          version=$(python3 scripts/prepare_release.py --tag="$REQUESTED_TAG" --notes-file "$RUNNER_TEMP/release-notes.md")
+          for tag in "$version" "v$version"; do
+            if git show-ref --verify --quiet "refs/tags/$tag"; then
+              echo "::error::Tag $tag already exists."
+              exit 1
+            fi
+          done
+          echo "RELEASE_VERSION=$version" >> "$GITHUB_ENV"
 
       # Publishing a release archives this tree to Zenodo permanently, so re-run the
       # repository's own gates first rather than trusting that main was green when it
@@ -92,31 +82,17 @@ jobs:
           [ "$found" -eq 0 ] && echo "PDFs clean (${#pdfs[@]} checked)"
           exit $found
 
-      - name: Extract the changelog section for this version
-        id: notes
-        run: |
-          version="${{ inputs.tag }}"
-          version="${version#v}"
-          # The section runs from its own heading to the next version heading. The headings
-          # use an em dash ("## [2.0.0] — 2026-07-25"), so match the bracketed version only.
-          awk -v v="$version" '
-            $0 ~ "^## \\[" v "\\]" { found = 1; next }
-            found && /^## \[/ { exit }
-            found { print }
-          ' CHANGELOG.md > release-notes.md
-          if [ ! -s release-notes.md ]; then
-            echo "::error::No CHANGELOG.md section found for $version."
-            exit 1
-          fi
-          echo "Extracted $(wc -l < release-notes.md) lines of release notes."
-
       - name: Create the release
         env:
           GH_TOKEN: ${{ github.token }}
+          PRERELEASE: ${{ inputs.prerelease }}
         run: |
-          gh release create "${{ inputs.tag }}" \
-            --title "${{ inputs.tag }}" \
-            --notes-file release-notes.md \
-            --target "${{ github.sha }}" \
-            ${{ inputs.prerelease && '--prerelease' || '' }}
-          echo "### Released [${{ inputs.tag }}](${{ github.server_url }}/${{ github.repository }}/releases/tag/${{ inputs.tag }})" >> "$GITHUB_STEP_SUMMARY"
+          flags=()
+          if [[ "$PRERELEASE" == true ]]; then
+            flags+=(--prerelease)
+          fi
+          gh release create "$RELEASE_VERSION" \
+            --title "$RELEASE_VERSION" \
+            --notes-file "$RUNNER_TEMP/release-notes.md" \
+            --target "$GITHUB_SHA" "${flags[@]}"
+          echo "### Released [$RELEASE_VERSION]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$RELEASE_VERSION)" >> "$GITHUB_STEP_SUMMARY"
