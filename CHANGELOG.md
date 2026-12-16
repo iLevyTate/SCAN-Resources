@@ -21,6 +21,15 @@ Every scored output should record both.
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- Documentation now points to the published correction notice for the IGI Global chapter
+  [Aligned Minds, Efficient Machines](https://www.igi-global.com/chapter/aligned-minds-efficient-machines/395140) (DOI 10.4018/979-8-3373-5702-7.ch005), dated
+  December 3, 2026: `README.md`, `Forms/ARCHIVE.md` and `Corrections/corrigendum-appendix-B.md`.
+  No change to the instrument or the scoring model.
+
 ## [2.1.1] — 2026-10-13
 
 Instrument version: **2.1.0** (unchanged) · Scoring model: **2.0.0** (unchanged)

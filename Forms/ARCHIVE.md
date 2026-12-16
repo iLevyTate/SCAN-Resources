@@ -76,7 +76,9 @@ repository disagree with the literature that cites it.
 
 `Appendix-B-Scoring-v2.0.md` is a corrected, publication-ready Appendix B built from
 `SCANAQ Numerical Scoring Breakdown.md`. It exists as a new file, per the rule above — the original
-1.0.0 PDF is left untouched as the archived record. A corrigendum request the author can send to the
-publisher accompanies it at `../Corrections/corrigendum-appendix-B.md`. Appendix A's replacement is
-the Section A wording in instrument 2.1.0, which the author has asked IGI Global to substitute into
-the published chapter (see `../PROVENANCE.md` and `../NOTICE.md`).
+1.0.0 PDF is left untouched as the archived record. The corrigendum request sent to the publisher
+is at `../Corrections/corrigendum-appendix-B.md`. Appendix A's replacement is the Section A wording
+in instrument 2.1.0, which the author asked IGI Global to substitute into the published chapter
+(see `../PROVENANCE.md` and `../NOTICE.md`). IGI Global accepted the correction and published a
+correction notice on the chapter page, dated December 3, 2026:
+[Aligned Minds, Efficient Machines](https://www.igi-global.com/chapter/aligned-minds-efficient-machines/395140).

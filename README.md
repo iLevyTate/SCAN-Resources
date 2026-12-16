@@ -81,8 +81,11 @@ A corrected, publication-ready replacement for the published Appendix B, built f
 scoring model. The original 1.0.0 PDF is left intact as the archived record.
 
 ### `Corrections/corrigendum-appendix-B.md`
-A draft corrigendum request the author can send to the publisher, documenting the Appendix B scoring
-errors and offering the corrected appendix as the replacement.
+The corrigendum request sent to the publisher, documenting the Appendix B scoring errors and
+offering the corrected appendix as the replacement. IGI Global accepted the correction, and the
+chapter page now carries a correction notice dated December 3, 2026:
+[Aligned Minds, Efficient Machines](https://www.igi-global.com/chapter/aligned-minds-efficient-machines/395140) (DOI 10.4018/979-8-3373-5702-7.ch005). Use that page
+for the corrected version of record.
 
 ---
 

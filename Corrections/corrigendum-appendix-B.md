@@ -1,5 +1,9 @@
 # Corrigendum request — Appendix B scoring model
 
+> **Outcome (December 2026).** This correction went to IGI Global as part of the combined letter
+> and was accepted. The chapter page now shows a correction notice dated December 3, 2026:
+> [Aligned Minds, Efficient Machines](https://www.igi-global.com/chapter/aligned-minds-efficient-machines/395140). This file is kept as the record of the request.
+
 > **Superseded.** The chapter this corrects also needs its STAC V1 account corrected (tracked in
 > [iLevyTate/stac](https://github.com/iLevyTate/stac)). Both corrections target the same chapter
 > DOI, so they go as one letter: `docs/corrigendum-combined.md` in that repository, which carries
