@@ -4,6 +4,25 @@
 
 <img width="2560" height="1280" alt="Paper, 1280×640@2x" src="https://github.com/user-attachments/assets/f3920ec2-1e0b-482e-bb2e-02c37831f5d0" />
 
+> **This repository is archived.** It was archived in December 2026 and is read-only: no
+> further updates are planned, and new issues and pull requests can't be opened.
+> The files stay available under the terms in [License scope](#license-scope).
+
+**Author:** Ben Kennedy (iLevyTate), ORCID [0009-0009-1337-0709](https://orcid.org/0009-0009-1337-0709)
+
+**Zenodo:** [10.5281/zenodo.14053202](https://doi.org/10.5281/zenodo.14053202). The newest deposited version is 2.1.0; the files here include later fixes.
+
+**Related published chapters:**
+
+- [Aligned Minds, Efficient Machines](https://www.igi-global.com/chapter/aligned-minds-efficient-machines/395140)
+  (Kennedy; IGI Global, 2026), with a correction notice dated December 3, 2026.
+- [Synthetic Cognitive Augmentation Network](https://doi.org/10.1007/978-3-032-08977-9_13)
+  (Kennedy, Mohammad and Wyandt; Springer, SEET 2025). Springer has published a
+  [correction](https://doi.org/10.1007/978-3-032-08977-9_49), so read the two together.
+- [Beyond Intelligence](https://www.igi-global.com/chapter/beyond-intelligence/380428)
+  (Kennedy, Mohammad and Wyandt; IGI Global, 2025; DOI 10.4018/979-8-3373-4252-8.ch007).
+  IGI Global has issued a correction to this chapter, so use the publisher's current copy.
+
 Resources for the **Synthetic Cognitive Augmentation Network (SCAN)**: the SCANAQ alignment
 questionnaire and its scoring model, a user survey, a generation prompt for synthetic training
 dialogues, and JSONL datasets for five prefrontal-cortex-simulating agents.
